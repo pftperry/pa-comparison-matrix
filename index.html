@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Agreement Comparison Matrix</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d1117; color: #c9d1d9; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .container { max-width: 720px; padding: 3rem 2rem; text-align: center; }
+    h1 { font-size: 2rem; color: #f0f6fc; margin-bottom: .5rem; }
+    .subtitle { color: #8b949e; font-size: 1.1rem; margin-bottom: 2.5rem; }
+    .download-btn { display: inline-block; background: #238636; color: #fff; text-decoration: none; padding: .9rem 2.2rem; border-radius: 6px; font-size: 1.1rem; font-weight: 600; transition: background .2s; margin-bottom: 2.5rem; }
+    .download-btn:hover { background: #2ea043; }
+    .features { text-align: left; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem 2rem; margin-bottom: 2rem; }
+    .features h2 { font-size: 1rem; color: #f0f6fc; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .05em; }
+    .features ul { list-style: none; }
+    .features li { padding: .45rem 0; color: #c9d1d9; font-size: .95rem; }
+    .features li::before { content: "\2713"; color: #238636; font-weight: bold; margin-right: .6rem; }
+    .contents { text-align: left; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem 2rem; margin-bottom: 2rem; }
+    .contents h2 { font-size: 1rem; color: #f0f6fc; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .05em; }
+    .contents p { color: #8b949e; font-size: .9rem; margin-bottom: .4rem; }
+    .contents strong { color: #c9d1d9; }
+    footer { color: #484f58; font-size: .8rem; margin-top: 1rem; }
+    footer a { color: #58a6ff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Purchase Agreement Comparison Matrix</h1>
+    <p class="subtitle">A reusable framework for comparing deal terms against precedent and surfacing negotiation-relevant deviations.</p>
+
+    <a href="pa-comparison-matrix.zip" class="download-btn">Download ZIP</a>
+
+    <div class="features">
+      <h2>What's Inside</h2>
+      <ul>
+        <li>Excel workbook with visible formulas and inspectable logic</li>
+        <li>Scoring Guide with deviation flags and priority definitions</li>
+        <li>18 common PA provisions across 7 categories</li>
+        <li>One fully anonymized comparison example (Project Alpha)</li>
+        <li>Weighted scoring to rank negotiation priorities</li>
+        <li>Summary document with review principles and validator checklist</li>
+      </ul>
+    </div>
+
+    <div class="contents">
+      <h2>ZIP Contents</h2>
+      <p><strong>PA_Comparison_Matrix.xlsx</strong> &mdash; 3-sheet workbook (Scoring Guide, Precedent Template, Comparison Example)</p>
+      <p><strong>Review_Principles.docx</strong> &mdash; Key review principles, usage guide, and validator checklist</p>
+    </div>
+
+    <footer>
+      Built by <a href="https://github.com/pftperry">pftperry</a>. Open source &mdash; fork and reuse across deal workflows.
+    </footer>
+  </div>
+</body>
+</html>
