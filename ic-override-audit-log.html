@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IC Override Audit Log</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d1117; color: #c9d1d9; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .container { max-width: 760px; padding: 3rem 2rem; }
+    h1 { font-size: 2rem; color: #f0f6fc; margin-bottom: .5rem; text-align: center; }
+    .subtitle { color: #8b949e; font-size: 1.05rem; margin-bottom: 2rem; text-align: center; }
+    .actions { text-align: center; margin-bottom: 2.5rem; }
+    .btn { display: inline-block; text-decoration: none; padding: .85rem 1.8rem; border-radius: 6px; font-size: 1rem; font-weight: 600; transition: background .2s; margin: .25rem; }
+    .btn-primary { background: #238636; color: #fff; }
+    .btn-primary:hover { background: #2ea043; }
+    .btn-secondary { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; }
+    .btn-secondary:hover { background: #30363d; }
+    .panel { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem 2rem; margin-bottom: 1.5rem; }
+    .panel h2 { font-size: 1rem; color: #f0f6fc; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .05em; }
+    .panel ul, .panel ol { list-style: none; counter-reset: step; }
+    .panel li { padding: .4rem 0 .4rem 1.6rem; color: #c9d1d9; font-size: .95rem; position: relative; }
+    .panel ul li::before { content: "\2713"; color: #238636; font-weight: bold; position: absolute; left: 0; }
+    .panel ol li { counter-increment: step; }
+    .panel ol li::before { content: counter(step); color: #58a6ff; font-weight: 600; position: absolute; left: 0; }
+    .flags { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; margin-top: .5rem; }
+    .flag { font-size: .85rem; padding: .35rem .6rem; border-radius: 4px; display: inline-block; }
+    .flag-ok { background: #1a3d2b; color: #7ee2a8; }
+    .flag-rev { background: #3d3617; color: #e3c068; }
+    .flag-esc { background: #4a1d23; color: #f7a4ad; }
+    code { background: #0d1117; border: 1px solid #30363d; padding: .1rem .4rem; border-radius: 3px; font-size: .85rem; color: #79c0ff; }
+    footer { color: #484f58; font-size: .8rem; margin-top: 1rem; text-align: center; }
+    footer a { color: #58a6ff; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>IC Override Audit Log</h1>
+    <p class="subtitle">Turn qualitative investment committee judgment into an auditable override record. Compare AI-assisted recommendations to final human decisions, capture the evidence behind any override, and flag weak or unsupported changes.</p>
+
+    <div class="actions">
+      <a href="ic-override-audit-log.xlsx" class="btn btn-primary">Download workbook (.xlsx)</a>
+      <a href="index.html" class="btn btn-secondary">Other tools</a>
+    </div>
+
+    <div class="panel">
+      <h2>What's inside</h2>
+      <ul>
+        <li>5-sheet workbook: README, Field Definitions, Flag Reference, Override Audit Log, Summary</li>
+        <li>12 synthetic decision records spanning Buy, Decline, and Defer outcomes</li>
+        <li>Visible formula logic for Alignment, Override Quality, and Audit Action</li>
+        <li>Dropdowns for every input field; conditional formatting on every flag</li>
+        <li>Calibration summary with live counts of justified, weak, and unsupported overrides</li>
+        <li>Compatible with Google Sheets — formulas render without conversion</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>Required fields captured</h2>
+      <ul>
+        <li>Deal archetype, sector bucket, decision date</li>
+        <li>AI-assisted recommendation and AI confidence</li>
+        <li>Evidence strength (High / Medium / Low / Unknown)</li>
+        <li>Final committee decision (Buy / Decline / Defer)</li>
+        <li>Override reason (documented rationale when the decision diverges)</li>
+        <li>Risk category and outcome / status placeholder</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>Flag outputs</h2>
+      <div class="flags">
+        <span class="flag flag-ok">Aligned</span>
+        <span class="flag flag-rev">Aligned &ndash; Evidence Gap</span>
+        <span class="flag flag-ok">Justified Override</span>
+        <span class="flag flag-rev">Borderline Override</span>
+        <span class="flag flag-esc">Weak Override</span>
+        <span class="flag flag-esc">Unsupported Override</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Publish to Google Sheets</h2>
+      <ol>
+        <li>Open Google Drive and create a blank Google Sheet.</li>
+        <li><code>File &rarr; Import &rarr; Upload</code>, choose the downloaded <code>.xlsx</code>, then <em>Replace spreadsheet</em>.</li>
+        <li><code>File &rarr; Share &rarr; Publish to web &rarr; Entire document &rarr; Publish</code>.</li>
+        <li>Copy the public URL and open it in an incognito window to confirm formulas and flags render without sign-in.</li>
+      </ol>
+    </div>
+
+    <footer>
+      All records in this workbook are synthetic. Built by <a href="https://github.com/pftperry">pftperry</a>.
+    </footer>
+  </div>
+</body>
+</html>
